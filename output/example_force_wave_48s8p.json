@@ -1,0 +1,130 @@
+{
+  "schema": "motor-design-calc/force-wave/v1",
+  "tool": "motor-design-calc",
+  "version": "1.0.0",
+  "command": "force-wave",
+  "disclaimer": "本工具输出为基于简化解析模型的工程估算，不能替代有限元仿真（FEA）、样机实测、标准试验或最终选型确认；公式适用条件与常见误用见 references/formulas.md。",
+  "metadata": {
+    "generated_at": "2026-12-17T18:36:48Z"
+  },
+  "inputs": {
+    "slots_Q": 48,
+    "poles_2p": 8,
+    "pole_pairs_p": 4,
+    "phases_m": 3,
+    "layers": 2,
+    "pitch_slots": 6,
+    "speed_rpm": 3000.0,
+    "speed_equivalent_rpm": 3000.0,
+    "f1_hz": 200.0,
+    "order_limit": 24,
+    "kw_threshold": 0.02,
+    "max_stator_harmonics": 8,
+    "stator_orders_source": "由 48 槽/8 极双层 60° 相带绕组星图推导（阈值 kw≥0.02，最多 8 个）",
+    "rotor_orders_source": "默认仅转子永磁基波（极对数 p）",
+    "mode_freqs_hz": {
+      "8": 1200.0,
+      "16": 1800.0
+    }
+  },
+  "stator_harmonics": [
+    {
+      "signed_order": 4,
+      "order_abs": 4,
+      "kw": 0.965926,
+      "direction": "正向（与基波同向）"
+    },
+    {
+      "signed_order": -20,
+      "order_abs": 20,
+      "kw": 0.258819,
+      "direction": "反向"
+    }
+  ],
+  "rotor_harmonics": [
+    {
+      "order": 4,
+      "frequency_factor_f1": 1.0,
+      "frequency_hz": 200.0
+    }
+  ],
+  "force_waves": [
+    {
+      "stator_order": 4,
+      "stator_kw": 0.9659258262890685,
+      "rotor_order": 4,
+      "relation": "|μ-ν|",
+      "force_order": 0,
+      "freq_factor_f1": 0.0,
+      "frequency_hz": 0.0,
+      "mech_order": 0,
+      "note": "0 阶均匀径向力（呼吸模态）；静态力（频率为 0，不随转速交变）"
+    },
+    {
+      "stator_order": 4,
+      "stator_kw": 0.9659258262890685,
+      "rotor_order": 4,
+      "relation": "|μ+ν|",
+      "force_order": 8,
+      "freq_factor_f1": 2.0,
+      "frequency_hz": 400.0,
+      "mech_order": 8,
+      "note": ""
+    },
+    {
+      "stator_order": -20,
+      "stator_kw": 0.2588190451025206,
+      "rotor_order": 4,
+      "relation": "|μ+ν|",
+      "force_order": 16,
+      "freq_factor_f1": 2.0,
+      "frequency_hz": 400.0,
+      "mech_order": 8,
+      "note": ""
+    },
+    {
+      "stator_order": -20,
+      "stator_kw": 0.2588190451025206,
+      "rotor_order": 4,
+      "relation": "|μ-ν|",
+      "force_order": 24,
+      "freq_factor_f1": 0.0,
+      "frequency_hz": 0.0,
+      "mech_order": 0,
+      "note": "静态力（频率为 0，不随转速交变）"
+    }
+  ],
+  "resonance_candidates": [
+    {
+      "mode_order": 8,
+      "mode_frequency_hz": 1200.0,
+      "force_order": 8,
+      "mech_order": 8,
+      "excitation_frequency_factor_f1": 2.0,
+      "resonant_speed_rpm": 9000.0
+    },
+    {
+      "mode_order": 16,
+      "mode_frequency_hz": 1800.0,
+      "force_order": 16,
+      "mech_order": 8,
+      "excitation_frequency_factor_f1": 2.0,
+      "resonant_speed_rpm": 13500.0
+    }
+  ],
+  "assumptions": [
+    "麦克斯韦径向应力 σ_r ≈ B_r²/(2μ0)：径向力波由定子与转子径向磁密空间谐波两两乘积产生",
+    "力波阶次 r = |μ ± ν|（μ、ν 为带符号极对数阶次，负号表示反向旋转）；力波频率 f = |f_s ± f_r|",
+    "定子磁势空间谐波由平衡正弦三相电流产生的绕组星图推导（f_s = f1，转向由带符号阶次表示）",
+    "转子谐波均随转子同步旋转：f_r = ν·n/60 = (ν/p)·f1；默认转子仅含永磁基波 p，转子磁极形状谐波/斜极/偏心需用 --rotor-orders 另行指定",
+    "假设连续光滑气隙（磁导恒定）、铁心磁导无穷大、不计饱和、齿槽磁导调制、偏心与端部效应；未计入轴向模态与阻尼",
+    "定/转子谐波采用理想正弦电流与理想磁极磁势，谐波幅值以相对绕组系数表示，力波幅值未计算（仅阶次与频率对应关系）"
+  ],
+  "warnings": [],
+  "not_evaluated": [
+    "各力波幅值（N/m²）与结构响应（需有限元电磁场 + 结构谐响应/模态分析）",
+    "定子/机壳模态振型与模态频率（需锤击 FRF 或有限元模态，可经 --mode-freqs 输入后换算共振转速）",
+    "转子磁极形状谐波、斜极、偏心、饱和、齿槽磁导调制引起的附加力波",
+    "时间谐波电流（PWM/5、7 次等）对应的力波（如需分析，可在 --stator-orders 中显式给出或另行扩展）"
+  ]
+}

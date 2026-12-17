@@ -1,0 +1,219 @@
+{
+  "schema": "motor-design-calc/slot-pole-winding/v1",
+  "tool": "motor-design-calc",
+  "version": "1.0.0",
+  "command": "slot-pole-winding",
+  "disclaimer": "本工具输出为基于简化解析模型的工程估算，不能替代有限元仿真（FEA）、样机实测、标准试验或最终选型确认；公式适用条件与常见误用见 references/formulas.md。",
+  "metadata": {
+    "generated_at": "2026-12-17T18:36:47Z"
+  },
+  "inputs": {
+    "slots_Q": 48,
+    "poles_2p": 8,
+    "pole_pairs_p": 4,
+    "phases_m": 3,
+    "layers": 2,
+    "pitch_slots": 6,
+    "pitch_source": "默认（floor(极距)）",
+    "max_harmonic": 25,
+    "speed_rpm": 3000.0
+  },
+  "q": {
+    "value": 2.0,
+    "fraction": "2/1",
+    "display": "2",
+    "type": "整数槽",
+    "integer_part": 2,
+    "remainder": null,
+    "denominator": null
+  },
+  "pole_pairs": 4,
+  "pole_pitch_slots": 6.0,
+  "slot_angle_electrical_deg": 30.0,
+  "coil_pitch_slots": 6,
+  "coil_pitch_is_full": true,
+  "unit_machine": {
+    "t_gcd_Q_p": 4,
+    "slots": 12,
+    "pole_pairs": 1,
+    "poles": 2
+  },
+  "balanced_layout": true,
+  "winding_factors": {
+    "fundamental": {
+      "kw": 0.965926,
+      "kd": 0.965926,
+      "kp": 1.0
+    }
+  },
+  "harmonics": [
+    {
+      "order": 1,
+      "kw": 0.965926,
+      "kd": 0.965926,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": "基波"
+    },
+    {
+      "order": 3,
+      "kw": 0.707107,
+      "kd": 0.707107,
+      "kp": 1.0,
+      "is_triplen": true,
+      "note": "3 的倍数次（三相对称电流下线电压中抵消，相电势存在）"
+    },
+    {
+      "order": 5,
+      "kw": 0.258819,
+      "kd": 0.258819,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": ""
+    },
+    {
+      "order": 7,
+      "kw": 0.258819,
+      "kd": 0.258819,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": ""
+    },
+    {
+      "order": 9,
+      "kw": 0.707107,
+      "kd": 0.707107,
+      "kp": 1.0,
+      "is_triplen": true,
+      "note": "3 的倍数次（三相对称电流下线电压中抵消，相电势存在）"
+    },
+    {
+      "order": 11,
+      "kw": 0.965926,
+      "kd": 0.965926,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": ""
+    },
+    {
+      "order": 13,
+      "kw": 0.965926,
+      "kd": 0.965926,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": ""
+    },
+    {
+      "order": 15,
+      "kw": 0.707107,
+      "kd": 0.707107,
+      "kp": 1.0,
+      "is_triplen": true,
+      "note": "3 的倍数次（三相对称电流下线电压中抵消，相电势存在）"
+    },
+    {
+      "order": 17,
+      "kw": 0.258819,
+      "kd": 0.258819,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": ""
+    },
+    {
+      "order": 19,
+      "kw": 0.258819,
+      "kd": 0.258819,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": ""
+    },
+    {
+      "order": 21,
+      "kw": 0.707107,
+      "kd": 0.707107,
+      "kp": 1.0,
+      "is_triplen": true,
+      "note": "3 的倍数次（三相对称电流下线电压中抵消，相电势存在）"
+    },
+    {
+      "order": 23,
+      "kw": 0.965926,
+      "kd": 0.965926,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": ""
+    },
+    {
+      "order": 25,
+      "kw": 0.965926,
+      "kd": 0.965926,
+      "kp": 1.0,
+      "is_triplen": false,
+      "note": ""
+    }
+  ],
+  "tooth_harmonics": {
+    "q_over_p": 12.0,
+    "q_over_p_is_integer": true,
+    "orders": [
+      {
+        "order": 11,
+        "kw": 0.965926,
+        "kd": 0.965926,
+        "kp": 1.0
+      },
+      {
+        "order": 13,
+        "kw": 0.965926,
+        "kd": 0.965926,
+        "kp": 1.0
+      },
+      {
+        "order": 23,
+        "kw": 0.965926,
+        "kd": 0.965926,
+        "kp": 1.0
+      },
+      {
+        "order": 25,
+        "kw": 0.965926,
+        "kd": 0.965926,
+        "kp": 1.0
+      },
+      {
+        "order": 35,
+        "kw": 0.965926,
+        "kd": 0.965926,
+        "kp": 1.0
+      },
+      {
+        "order": 37,
+        "kw": 0.965926,
+        "kd": 0.965926,
+        "kp": 1.0
+      }
+    ],
+    "note": "整数槽：齿谐波次数 ν = k·(Q/p) ± 1 = k·2mq ± 1，其中 Q/p = 2mq；其绕组系数幅值与基波相同（槽星图混叠）"
+  },
+  "cogging_torque": {
+    "lcm_q_2p": 48,
+    "order_per_mech_rev": 48,
+    "periods_per_slot_pitch": 1,
+    "note": "齿槽转矩基波每机械转 LCM(Q,2p) 个周期；每槽距 2p/gcd(Q,2p) 个周期；未考虑斜槽/磁极整形等削弱措施",
+    "speed_rpm": 3000.0,
+    "frequency_hz": 2400.0,
+    "frequency_formula": "f = LCM(Q,2p) · n / 60"
+  },
+  "assumptions": [
+    "槽星图按双层 60° 相带、每槽上层边按槽电角度落入的 60° 区间分配相位与正负号（m 相通用）",
+    "绕组系数为相量合成结果：kw=ν 次合成磁势（或电势）与最大可能值之比；kd=kw/kp",
+    "仅考虑奇次谐波（三相对称、半波对称假设）；3 的倍数次相电势存在但线电压抵消",
+    "齿槽转矩阶次仅由 Q 与 2p 的最小公倍数决定，未计斜槽、极弧/磁钢形状、饱和等实际削弱"
+  ],
+  "warnings": [],
+  "not_evaluated": [
+    "磁路饱和、漏磁、槽口宽度对谐波幅值的影响（需有限元或实测）",
+    "各谐波幅值的绝对值（仅输出绕组系数/相对关系，未含磁密与电流）",
+    "斜槽/磁极分段对齿槽转矩与谐波的削弱系数"
+  ]
+}

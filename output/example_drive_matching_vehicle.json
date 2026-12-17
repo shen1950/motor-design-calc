@@ -1,0 +1,147 @@
+{
+  "schema": "motor-design-calc/drive-matching/v1",
+  "tool": "motor-design-calc",
+  "version": "1.0.0",
+  "command": "drive-matching",
+  "disclaimer": "本工具输出为基于简化解析模型的工程估算，不能替代有限元仿真（FEA）、样机实测、标准试验或最终选型确认；公式适用条件与常见误用见 references/formulas.md。",
+  "metadata": {
+    "generated_at": "2026-12-17T18:36:48Z"
+  },
+  "inputs": {
+    "mode": "vehicle",
+    "mass_kg": 1800.0,
+    "wheel_radius_m": 0.32,
+    "gear_ratio": 9.5,
+    "speed_kmh": 100.0,
+    "grade_pct": 5.0,
+    "grade_deg": 2.8624,
+    "crr": 0.012,
+    "cd_a_m2": 0.65,
+    "rho_kg_m3": 1.225,
+    "drivetrain_eff": 0.92,
+    "accel_mps2": 1.0,
+    "max_speed_kmh": "160",
+    "motor_peak_torque_nm": 300.0,
+    "motor_continuous_torque_nm": 120.0,
+    "motor_max_speed_rpm": 14000.0,
+    "motor_peak_power_kw": 150.0,
+    "motor_base_speed_rpm": 4000.0,
+    "gear_candidates": "8,9.5,11,12"
+  },
+  "results": {
+    "operating_point": {
+      "speed_kmh": 100.0,
+      "grade_pct": 5.0,
+      "grade_deg": 2.8624,
+      "accel_mps2": 1.0,
+      "rolling_resistance_n": 211.559,
+      "grade_resistance_n": 881.497,
+      "aero_drag_n": 307.195,
+      "acceleration_force_n": 1800.0,
+      "total_force_n": 3200.252,
+      "wheel_torque_nm": 1024.081,
+      "motor_speed_rpm": 7874.85,
+      "motor_torque_nm": 117.172,
+      "motor_power_kw": 96.626,
+      "motor_mech_power_kw": 96.626
+    },
+    "margins": {
+      "torque_vs_peak": {
+        "required_nm": 117.172,
+        "limit_nm": 300.0,
+        "ratio": 0.3906,
+        "ok": true
+      },
+      "torque_vs_continuous": {
+        "required_nm": 117.172,
+        "limit_nm": 120.0,
+        "ratio": 0.9764,
+        "ok": true
+      },
+      "speed_vs_max": {
+        "required_rpm": 7874.85,
+        "limit_rpm": 14000.0,
+        "ratio": 0.5625,
+        "ok": true
+      },
+      "power_vs_peak": {
+        "required_kw": 96.626,
+        "limit_kw": 150.0,
+        "ratio": 0.6442,
+        "ok": true
+      },
+      "field_weakening": {
+        "in_field_weakening": true,
+        "motor_speed_rpm": 7874.85,
+        "base_speed_rpm": 4000.0,
+        "approx_available_torque_nm": 181.895,
+        "ok": true
+      }
+    },
+    "gear_matching": {
+      "required_ratio_interval": {
+        "i_min_from_peak_torque": 3.7104,
+        "i_max_from_max_speed_at_current_speed": 16.8892,
+        "note": "i 增大提高轮端转矩但提高电机转速；i 需同时满足 T_m≤T_peak 与 n_m≤n_max"
+      },
+      "max_speed_check": {
+        "max_speed_kmh": 160.0,
+        "required_force_n": 1879.476,
+        "required_motor_torque_nm": 68.814,
+        "required_motor_power_kw": 90.796,
+        "i_max_for_max_speed": 10.5558,
+        "i_min_for_peak_torque_at_max_speed": 2.1791
+      },
+      "top_speed_at_current_ratio_kmh": 177.78,
+      "candidates": [
+        {
+          "gear_ratio": 8.0,
+          "motor_speed_rpm": 6631.46,
+          "motor_torque_nm": 139.141,
+          "motor_power_kw": 96.626,
+          "top_speed_at_max_motor_speed_kmh": 211.12,
+          "torque_ok": true,
+          "speed_ok": true,
+          "continuous_torque_ok": false
+        },
+        {
+          "gear_ratio": 9.5,
+          "motor_speed_rpm": 7874.85,
+          "motor_torque_nm": 117.172,
+          "motor_power_kw": 96.626,
+          "top_speed_at_max_motor_speed_kmh": 177.78,
+          "torque_ok": true,
+          "speed_ok": true,
+          "continuous_torque_ok": true
+        },
+        {
+          "gear_ratio": 11.0,
+          "motor_speed_rpm": 9118.25,
+          "motor_torque_nm": 101.194,
+          "motor_power_kw": 96.626,
+          "top_speed_at_max_motor_speed_kmh": 153.54,
+          "torque_ok": true,
+          "speed_ok": true,
+          "continuous_torque_ok": true
+        },
+        {
+          "gear_ratio": 12.0,
+          "motor_speed_rpm": 9947.18,
+          "motor_torque_nm": 92.761,
+          "motor_power_kw": 96.626,
+          "top_speed_at_max_motor_speed_kmh": 140.74,
+          "torque_ok": true,
+          "speed_ok": true,
+          "continuous_torque_ok": true
+        }
+      ]
+    }
+  },
+  "assumptions": [
+    "车辆纵向动力学：F = m·g·(f_r·cosα + sinα) + ½·ρ·CdA·v² + m·a（忽略旋转质量换算系数、传动损失随负载变化、轮胎滑移）",
+    "电机需求：n_m = 60·v·i/(2π·r)，T_m = F·r/(i·η)，P_m = F·v/η（传动比 i = 电机转速/车轮转速；电动模式，制动能量回收未建模）",
+    "若未给 --cd-a，风阻按 0 计算并提示；ρ 默认 1.225 kg/m³；坡度百分比按 tanα = 坡度%/100"
+  ],
+  "warnings": [],
+  "not_evaluated": []
+}

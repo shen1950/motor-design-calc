@@ -1,0 +1,148 @@
+{
+  "schema": "motor-design-calc/control-init/v1",
+  "tool": "motor-design-calc",
+  "version": "1.0.0",
+  "command": "control-init",
+  "disclaimer": "本工具输出为基于简化解析模型的工程估算，不能替代有限元仿真（FEA）、样机实测、标准试验或最终选型确认；公式适用条件与常见误用见 references/formulas.md。",
+  "metadata": {
+    "generated_at": "2026-12-17T18:36:49Z"
+  },
+  "inputs": {
+    "pole_pairs_p": 4,
+    "poles_2p": 8,
+    "rs_ohm": 0.1,
+    "ld_h": 0.0005,
+    "lq_h": 0.0008,
+    "flux_wb": 0.05,
+    "dc_bus_v": 300.0,
+    "switching_freq_hz": 10000.0,
+    "current_bw_hz": 500.0,
+    "speed_bw_hz": 50.0,
+    "inertia_kgm2": 0.01,
+    "viscous_nms": 0.0,
+    "rated_current_a": 80.0,
+    "torque_nm": null,
+    "speed_rpm": 3000.0,
+    "damping_ratio": 1.0
+  },
+  "motor_type": "内置式（IPM，Lq>Ld）",
+  "electrical_time_constants_s": {
+    "Td_ld_over_r": 0.005,
+    "Tq_lq_over_r": 0.008
+  },
+  "current_loop": {
+    "bandwidth_hz": 500.0,
+    "omega_c_rad_s": 3141.593,
+    "sampling_period_s": 0.0001,
+    "d_axis": {
+      "Kp_v_per_a": 1.570796,
+      "Ki_v_per_a_s": 314.159265,
+      "Ki_discrete_per_sample": 0.03141593,
+      "Ti_s": 200.0,
+      "voltage_limit_v": 173.205
+    },
+    "q_axis": {
+      "Kp_v_per_a": 2.513274,
+      "Ki_v_per_a_s": 314.159265,
+      "Ki_discrete_per_sample": 0.03141593,
+      "Ti_s": 125.0,
+      "voltage_limit_v": 173.205
+    },
+    "convention": "u = Kp·e + Ki·∫e dt（连续）；离散增量式每采样周期增量 Ki_discrete = Ki·Ts 乘以误差，需配反计算抗积分饱和与电压限幅",
+    "plant_cancellation": "Kp = ω_c·L, Ki = ω_c·R"
+  },
+  "speed_loop": {
+    "available": true,
+    "Kt_used_nm_per_a_peak": 0.328252,
+    "bandwidth_hz": 50.0,
+    "omega_s_rad_s": 314.159,
+    "damping_ratio": 1.0,
+    "inertia_kgm2": 0.01,
+    "viscous_nms": 0.0,
+    "Kp_nm_per_rad_per_s": 19.141359,
+    "Ki_nm_per_rad": 3006.717586,
+    "Ki_discrete_per_sample": 0.30067176,
+    "formula": "Kp = (2ζ·J·ω_s − B)/Kt；Ki = J·ω_s²/Kt",
+    "bandwidth_source": "默认 电流环带宽/10",
+    "output_torque_limit_nm": 26.2601
+  },
+  "mtpa": {
+    "motor_type": "内置式（IPM，Lq>Ld）",
+    "saliency_ratio_Lq_over_Ld": 1.6,
+    "point": {
+      "current_amplitude_a": 80.0,
+      "beta_deg": 20.94,
+      "id_a": -28.5908,
+      "iq_a": 74.7166,
+      "torque_nm": 26.2601,
+      "torque_per_amp_nm_per_a": 0.3283,
+      "note": "表贴式 ψf 主导时 β≈0；内置式 β>0 利用磁阻转矩 T_rel = 1.5·p·(Ld−Lq)·id·iq"
+    },
+    "Kt_nominal_nm_per_a_peak": 0.3,
+    "Kt_used_for_speed_loop_nm_per_a_peak": 0.328252
+  },
+  "voltage_limit": {
+    "vmax_phase_peak_v": 173.2051,
+    "assumption": "V_max = V_dc/√3（SVPWM 线性调制区，相电压峰值）；椭圆按 R=0 近似",
+    "field_weakening": {
+      "current_limit_a": 80.0,
+      "characteristic_current_a": 100.0,
+      "base_speed_rpm": 5720.94,
+      "base_speed_omega_e_rad_s": 2396.3799,
+      "base_speed_torque_nm": 26.2601,
+      "base_speed_power_kw": 15.732,
+      "no_load_base_speed_rpm": 8269.93,
+      "id_at_base_speed_a": -28.5908,
+      "iq_at_base_speed_a": 74.7166,
+      "beta_at_base_speed_deg": 20.94,
+      "field_weakening_note": "n > 基速：MTPA 点电压超限，需注入负 id 弱磁；若 I_max > ψf/Ld（特征电流）理论上可无限弱磁（受电阻/饱和/退磁限制）",
+      "max_speed_at_current_limit_rpm": 41305.54,
+      "max_speed_mode": "I_max < I_ch：电流极限与电压极限交点给出最高转速估算（id=-I_max, iq=0）"
+    },
+    "ellipse_at_speed": {
+      "speed_rpm": 3000.0,
+      "omega_e_rad_s": 1256.637,
+      "center_id_a": -100.0,
+      "semi_axis_id_a": 275.6644,
+      "semi_axis_iq_a": 172.2903,
+      "id_range_a": [
+        -375.6644,
+        175.6644
+      ],
+      "iq_range_a": [
+        -172.2903,
+        172.2903
+      ],
+      "equation": "(ω·Lq·iq)² + (ω·(ψf + Ld·id))² ≤ V_max²（R=0 近似）",
+      "mtpa_point_inside_voltage_ellipse": true,
+      "max_torque_at_speed_nm": 26.2601,
+      "feasible_operating_point": {
+        "feasible": true,
+        "field_weakening": false,
+        "id_a": -28.5908,
+        "iq_a": 74.7166,
+        "current_amplitude_a": 80.0,
+        "current_angle_deg": 20.94,
+        "voltage_phase_peak_v": 93.9101
+      }
+    }
+  },
+  "assumptions": [
+    "电流环 PI 采用零极点对消（IMC）设计：对象 1/(L·s+R)，Kp = ω_c·L，Ki = ω_c·R（PI 形式 u = Kp·e + Ki·∫e dt）；未计数字延迟、采样保持与交叉耦合项，工程上需乘以 0.5~0.8 保守系数并留电压限幅",
+    "推荐电流环带宽 f_bw,current ≤ f_sw/10~f_sw/20；速度环带宽通常取电流环的 1/5~1/10",
+    "速度环按二阶闭环（阻尼比 ζ）整定：对象 Kt/(J·s+B)，Kp = (2ζ·J·ω_s − B)/Kt，Ki = J·ω_s²/Kt；Kt 表贴式取 1.5·p·ψf，内置式按 MTPA 工作点 T/I 等效",
+    "MTPA：T = 1.5·p·[ψf·iq + (Ld−Lq)·id·iq]，β 为电流角（自 q 轴转向 −d 轴，id = −I·sinβ，iq = I·cosβ）；表贴式 Ld≈Lq 时 β=0",
+    "电压极限椭圆取 R=0 的稳态近似：(ω·Lq·iq)² + (ω·(ψf+Ld·id))² ≤ V_max²，V_max = V_dc/√3（SVPWM 线性调制区相电压峰值）；基速计算中包含 R 压降",
+    "忽略磁路饱和、交叉饱和、温度对 R/ψf 的影响、逆变器死区与调制比余量"
+  ],
+  "warnings": [
+    "未指定 --current-bw-hz，按默认 f_sw/20 = 500.0 Hz 计算电流环初值",
+    "未指定 --speed-bw-hz，按默认 电流环带宽/10 = 50.00 Hz 设计速度环"
+  ],
+  "not_evaluated": [
+    "电流环/速度环带宽需在样机或实时仿真中按阶跃响应、超调与噪声实测微调",
+    "磁饱和/交叉饱和导致的 Ld/Iq 变化与电感随电流下降（需有限元或参数辨识）",
+    "弱磁深度、退磁风险（需磁钢退磁曲线与温度校核）",
+    "PWM 调制策略、死区补偿、采样延迟对相位裕度的影响（需频域/仿真验证）"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "motor-design-calc/torque-ripple/v1",
+  "tool": "motor-design-calc",
+  "version": "1.0.0",
+  "command": "torque-ripple",
+  "disclaimer": "本工具输出为基于简化解析模型的工程估算，不能替代有限元仿真（FEA）、样机实测、标准试验或最终选型确认；公式适用条件与常见误用见 references/formulas.md。",
+  "estimation_notice": "估算，不是有限元仿真（简化解析模型）",
+  "metadata": {
+    "generated_at": "2026-12-17T18:36:48Z"
+  },
+  "inputs": {
+    "slots_Q": 12,
+    "poles_2p": 10,
+    "pole_pairs_p": 5,
+    "speed_rpm": 3000.0,
+    "f1_hz": 250.0,
+    "rated_torque_nm": 20.0,
+    "cogging_torque_pp_nm": 0.5,
+    "emf_harmonics": [
+      {
+        "order": 5,
+        "amp_pct": 2.0,
+        "phase_deg": 0.0
+      },
+      {
+        "order": 7,
+        "amp_pct": 1.0,
+        "phase_deg": 0.0
+      }
+    ],
+    "inject_harmonics": [
+      {
+        "order": 5,
+        "amp_pct": 1.5,
+        "phase_deg": -180.0
+      },
+      {
+        "order": 7,
+        "amp_pct": 1.5,
+        "phase_deg": -180.0
+      }
+    ]
+  },
+  "emf_harmonics_used": [
+    {
+      "order": 5,
+      "amp_pct": 2.0,
+      "phase_deg": 0.0
+    },
+    {
+      "order": 7,
+      "amp_pct": 1.0,
+      "phase_deg": 0.0
+    }
+  ],
+  "injection_used": [
+    {
+      "order": 5,
+      "amp_pct": 1.5,
+      "phase_deg": -180.0
+    },
+    {
+      "order": 7,
+      "amp_pct": 1.5,
+      "phase_deg": -180.0
+    }
+  ],
+  "mean_torque_pu_before": 1.5,
+  "mean_torque_pu_after": 1.499325,
+  "ripple_before": [
+    {
+      "order_electrical": 6,
+      "order_mechanical": 30,
+      "frequency_hz": 1500.0,
+      "amplitude_pct_of_mean_torque": 3.0
+    },
+    {
+      "order_electrical": 12,
+      "order_mechanical": 60,
+      "frequency_hz": 3000.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    },
+    {
+      "order_electrical": 18,
+      "order_mechanical": 90,
+      "frequency_hz": 4500.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    },
+    {
+      "order_electrical": 24,
+      "order_mechanical": 120,
+      "frequency_hz": 6000.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    },
+    {
+      "order_electrical": 30,
+      "order_mechanical": 150,
+      "frequency_hz": 7500.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    },
+    {
+      "order_electrical": 36,
+      "order_mechanical": 180,
+      "frequency_hz": 9000.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    }
+  ],
+  "ripple_after": [
+    {
+      "order_electrical": 6,
+      "order_mechanical": 30,
+      "frequency_hz": 1500.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    },
+    {
+      "order_electrical": 12,
+      "order_mechanical": 60,
+      "frequency_hz": 3000.0,
+      "amplitude_pct_of_mean_torque": 0.04502
+    },
+    {
+      "order_electrical": 18,
+      "order_mechanical": 90,
+      "frequency_hz": 4500.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    },
+    {
+      "order_electrical": 24,
+      "order_mechanical": 120,
+      "frequency_hz": 6000.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    },
+    {
+      "order_electrical": 30,
+      "order_mechanical": 150,
+      "frequency_hz": 7500.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    },
+    {
+      "order_electrical": 36,
+      "order_mechanical": 180,
+      "frequency_hz": 9000.0,
+      "amplitude_pct_of_mean_torque": 0.0
+    }
+  ],
+  "dominant_order_before": 6,
+  "dominant_order_after": 12,
+  "suppression": {
+    "order_electrical": 6,
+    "before_pct": 3.0,
+    "after_pct": 0.0,
+    "suppression_pct": 100.0
+  },
+  "ideal_injection": {
+    "available": true,
+    "target_order_electrical": 6,
+    "method": "对 6 次（或目标次）转矩脉动谐波做线性复相量最小范数求解（5/7 次电流等权分摊）；未考虑电压/电流极限与电感",
+    "order5": {
+      "amplitude_pct_of_I1": 1.5,
+      "phase_deg": -180.0
+    },
+    "order7": {
+      "amplitude_pct_of_I1": 1.5,
+      "phase_deg": -180.0
+    },
+    "residual_pct_after_ideal_injection": 0.0,
+    "suppression_pct": 100.0,
+    "phase_convention": "注入电流在 A 相为 I_h·cos(hθ + φ)，B/C 相按正/负序移相 120°"
+  },
+  "theoretical_ripple_orders": [
+    {
+      "emf_harmonic_order": 5,
+      "emf_amplitude_pct": 2.0,
+      "torque_ripple_order_electrical": 6,
+      "torque_ripple_order_mechanical": 30,
+      "frequency_hz": 1500.0,
+      "note": "与基波电流相互作用产生的主要转矩脉动阶次"
+    },
+    {
+      "emf_harmonic_order": 7,
+      "emf_amplitude_pct": 1.0,
+      "torque_ripple_order_electrical": 6,
+      "torque_ripple_order_mechanical": 30,
+      "frequency_hz": 1500.0,
+      "note": "与基波电流相互作用产生的主要转矩脉动阶次"
+    }
+  ],
+  "cogging": {
+    "lcm_q_2p": 60,
+    "order_per_mech_rev": 60,
+    "periods_per_slot_pitch": 5,
+    "frequency_hz": 3000.0,
+    "frequency_formula": "f_cog = LCM(Q,2p) · n / 60",
+    "note": "齿槽转矩基波每机械转 LCM(Q,2p) 个周期；峰值出现在槽距数与极数的最小公倍数阶次",
+    "cogging_torque_pp_nm": 0.5,
+    "amplitude_pct_of_rated_torque": 1.25
+  },
+  "assumptions": [
+    "估算，不是有限元仿真：基于简化准静态解析模型 T(t) ∝ Σ(e_a i_a + e_b i_b + e_c i_c)，忽略电感、饱和、齿槽磁阻变化与交叉耦合",
+    "三相对称、半波对称；仅考虑 6k±1 次反电势/电流谐波（如 5、7、11、13 次），3 的倍数次谐波在对称三相三线系统中抵消",
+    "电流基波幅值归一化为 1（100%），反电势基波幅值归一化为 1（100%）；谐波幅值以相对基波的百分比输入",
+    "相序：阶次 ν ≡ 1 (mod 3) 为正序，ν ≡ 2 (mod 3) 为负序；相位为 A 相 cos(νθ+φ) 中的 φ（°，θ 为电角度）",
+    "谐波注入可自由设定幅值/相位，未检查逆变器电压余量、电流环带宽、电感限流与附加铜损温升",
+    "齿槽转矩与反电势谐波转矩脉动是不同机理，按各自阶次并列给出，不直接幅值相加（相位/频率关系依具体设计而定）"
+  ],
+  "warnings": [],
+  "not_evaluated": [
+    "有限元/实测转矩脉动波形与幅值（齿槽、饱和、磁极形状、斜槽、电流纹波等）",
+    "电感压降、逆变器电压余量、电流环带宽与注入谐波跟踪精度",
+    "注入谐波导致的附加铜损、温升与低次谐波噪声/振动",
+    "齿槽转矩绝对值（仅给阶次，需有限元或实测台架）"
+  ]
+}

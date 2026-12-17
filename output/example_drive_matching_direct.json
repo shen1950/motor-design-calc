@@ -1,0 +1,90 @@
+{
+  "schema": "motor-design-calc/drive-matching/v1",
+  "tool": "motor-design-calc",
+  "version": "1.0.0",
+  "command": "drive-matching",
+  "disclaimer": "本工具输出为基于简化解析模型的工程估算，不能替代有限元仿真（FEA）、样机实测、标准试验或最终选型确认；公式适用条件与常见误用见 references/formulas.md。",
+  "metadata": {
+    "generated_at": "2026-12-17T18:36:48Z"
+  },
+  "inputs": {
+    "mode": "direct",
+    "speed_rpm": 3000.0,
+    "torque_nm": 100.0,
+    "power_kw": null,
+    "poles_2p": "8",
+    "pole_pairs_p": 4,
+    "flux_wb": 0.08,
+    "ld_h": 0.0003,
+    "lq_h": 0.0006,
+    "rs_ohm": 0.03,
+    "dc_bus_v": 400.0,
+    "current_limit_a": 250.0,
+    "motor_peak_torque_nm": 150.0,
+    "motor_continuous_torque_nm": null,
+    "motor_max_speed_rpm": 12000.0,
+    "motor_peak_power_kw": null
+  },
+  "results": {
+    "operating_point": {
+      "motor_speed_rpm": 3000.0,
+      "motor_torque_nm": 100.0,
+      "motor_power_kw": 31.416
+    },
+    "margins": {
+      "torque_vs_peak": {
+        "required_nm": 100.0,
+        "limit_nm": 150.0,
+        "ratio": 0.6667,
+        "ok": true
+      },
+      "speed_vs_max": {
+        "required_rpm": 3000.0,
+        "limit_rpm": 12000.0,
+        "ratio": 0.25,
+        "ok": true
+      }
+    },
+    "electrical_analysis": {
+      "characteristic_current_a": 266.6667,
+      "vmax_phase_peak_v": 230.9401,
+      "vmax_assumption": "V_max = V_dc/√3（SVPWM 线性调制区，相电压峰值；未计调制比余量与死区压降）",
+      "mtpa_at_current_limit": {
+        "current_limit_a": 250.0,
+        "id_a": -122.2631,
+        "iq_a": 218.0636,
+        "beta_deg": 29.278,
+        "max_torque_nm": 152.6606,
+        "note": "β 为电流角（自 q 轴转向 -d 轴）；表贴式 Ld≈Lq 时 β=0"
+      },
+      "base_speed": {
+        "omega_e_rad_s": 1635.0354,
+        "speed_rpm": 3903.36,
+        "torque_nm": 152.6606,
+        "power_kw": 62.401,
+        "note": "恒转矩区（MTPA 电流极限点）达到电压极限 V_max 的转速；交点以下为恒转矩区，以上进入弱磁区"
+      },
+      "region": "恒转矩区（MTPA）",
+      "no_load_base_speed_rpm": 6891.61,
+      "max_speed_at_current_limit_rpm": 110207.62,
+      "max_speed_note": "电流极限圆与电压极限椭圆在 q 轴电流为 0 处的极限转速估算（未计凸极辅助磁阻转矩）",
+      "operating_point_solution": {
+        "feasible": true,
+        "field_weakening": false,
+        "id_a": -76.4238,
+        "iq_a": 161.9268,
+        "current_amplitude_a": 179.0556,
+        "current_angle_deg": 25.266,
+        "voltage_phase_peak_v": 146.0657,
+        "reason": null
+      }
+    }
+  },
+  "assumptions": [
+    "车辆纵向动力学：F = m·g·(f_r·cosα + sinα) + ½·ρ·CdA·v² + m·a（忽略旋转质量换算系数、传动损失随负载变化、轮胎滑移）",
+    "电机需求：n_m = 60·v·i/(2π·r)，T_m = F·r/(i·η)，P_m = F·v/η（传动比 i = 电机转速/车轮转速；电动模式，制动能量回收未建模）",
+    "若未给 --cd-a，风阻按 0 计算并提示；ρ 默认 1.225 kg/m³；坡度百分比按 tanα = 坡度%/100"
+  ],
+  "warnings": [],
+  "not_evaluated": []
+}
