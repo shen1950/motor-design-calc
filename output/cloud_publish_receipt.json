@@ -1,0 +1,84 @@
+{
+  "tool": "motor-design-calc",
+  "version": "1.0.0",
+  "published_at_utc": "2026-12-17T18:38:30.096Z",
+  "recorded_at_utc": "2026-12-17T18:38:57Z",
+  "bohrium_cloud": {
+    "skill_id": 2582,
+    "name": "motor-design-calc",
+    "draft_revision": 1,
+    "staging_id": "be3a6c4d-6b29-4d28-ad4a-7351494de746",
+    "preflight_conflict": null,
+    "publish_check": {
+      "publishable": true,
+      "checksum": "efa49f36475a82f32b09dfe5460bf0fd8f987601649b97d632bc4678e151d575",
+      "checksum_algorithm": "sha256-v1",
+      "file_count": 6,
+      "total_size_bytes": 266626,
+      "checks": [
+        {
+          "code": "draft_revision",
+          "status": "passed"
+        },
+        {
+          "code": "skill_md",
+          "status": "passed"
+        },
+        {
+          "code": "manifest",
+          "status": "passed"
+        },
+        {
+          "code": "file_integrity",
+          "status": "passed"
+        },
+        {
+          "code": "package",
+          "status": "passed"
+        }
+      ],
+      "issues": []
+    },
+    "version_id": "skillver__rqLb1huc5FXWgPCn8oOZ25r",
+    "version_label": "1.0.0",
+    "source_draft_revision": 1,
+    "visibility_private_receipt": {
+      "name": "motor-design-calc",
+      "visibility": "private"
+    },
+    "visibility_public_receipt": {
+      "name": "motor-design-calc",
+      "visibility": "public"
+    },
+    "current_visibility": "public",
+    "scix_visible": false,
+    "scix_visible_note": "bohr skills detail 显示 scixVisible=false；科学空间展示开关如需开启可能在玻尔网页端个人中心操作（待用户确认）",
+    "files_in_package": [
+      "SKILL.md",
+      "README.md",
+      "LICENSE",
+      "scripts/motor_calc.py",
+      "references/formulas.md",
+      "references/efficiency_map_json_contract.md",
+      "tests/test_motor_calc.py"
+    ]
+  },
+  "github": {
+    "repository": "https://github.com/shen1950/motor-design-calc",
+    "visibility": "public",
+    "default_branch": "main",
+    "remote": "git@github.com:shen1950/motor-design-calc.git",
+    "initial_commit": "e7f0195",
+    "initial_commit_message": "feat: add motor-design-calc skill with six motor design calculators"
+  },
+  "local_install": {
+    "path": "<user-home>/.bohrium/skills/motor-design-calc",
+    "contents": [
+      "SKILL.md",
+      "scripts/motor_calc.py",
+      "references/formulas.md",
+      "references/efficiency_map_json_contract.md"
+    ],
+    "sha256_verified": true
+  }
+}
